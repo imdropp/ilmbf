@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amor da minha vida 💖</title>
+    <a href="index.html" target="_blank">Abrir página do amor 💖</a>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(
+                to right, 
+                black 0%, 
+                black 5%,    
+                white 5%, 
+                white 95%,    
+                black 95%, 
+                black 100%
+            );
+            margin: 0;
+            padding: 0;
+        }
+
+        header h1, header h2 {
+            margin: 10px 0;
+        }
+
+        #botao1 {
+            padding: 12px 20px;
+            background-color: hotpink;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        #mensagem {
+            font-size: 30px;
+            color: rgb(110, 5, 84);
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 1s; /* efeito suave */
+        }
+
+        #fotos {
+            margin-top: 20px;
+        }
+
+        .foto {
+            width: 200px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            opacity: 0; /* começa invisível */
+            transition: opacity 1s; /* fade-in suave */
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Oi Michell, eu amomuitovc 💖</h1>
+    <h2>CLICA AQUI EMBAIXO NO COISO AMOR 😍</h2>
+</header>
+
+<button id="botao1" onclick="clicou()">Clica ni eu 💞</button> 
+
+<div id="mensagem"></div>
+<div id="fotos"></div> <!-- aqui vão as fotos -->
+
+<script>
+function clicou() {
+    // 1️⃣ Mostrar a mensagem
+    const msg = document.getElementById("mensagem");
+    msg.textContent = "Te amo demais 💖😄";
+
+    // efeito fade-in
+    setTimeout(() => { msg.style.opacity = 1; }, 50);
+
+    console.log("O botão foi clicado! 💞");
+
+    // 2️⃣ Mudar o botão de cor e texto
+    const botao = document.getElementById("botao1");
+    botao.textContent = "Clicado 💕";
+    botao.style.backgroundColor = "deeppink";
+
+    // 3️⃣ Mostrar fotos do namorado
+    const fotosDiv = document.getElementById("fotos");
+    const fotos = [
+      "imagens/a.jpg", "imagens/b.jpg", "imagens/c.jpg", "imagens/d.jpg", "imagens/e.jpg", "imagens/f.jpg", "imagens/g.jpg", "imagens/h.jpg", "imagens/i.jpg", "imagens/j.jpg"
+    ]; // caminhos das imagens
+
+    fotos.forEach((src, index) => {
+        setTimeout(() => {
+            const img = document.createElement("img"); // cria a imagem
+            img.src = src;                             // define o caminho
+            img.className = "foto";                    // aplica o estilo
+            fotosDiv.appendChild(img);                 // adiciona na página
+
+            // faz aparecer devagar
+            setTimeout(() => { img.style.opacity = 1; }, 50);
+        }, index * 500); // cada foto aparece com 0,5s de diferença
+    });
+}
+</script>
+
+</body>
+</html>
